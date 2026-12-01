@@ -29,19 +29,24 @@
 
       <div class="list" id="items">
         <article class="card">
-          <span class="tag">Pending approval</span>
+          <span class="tag" id="request-status">Pending approval</span>
           <h2 class="title">checkout-api v1.4</h2>
           <span>Cluster: production</span><br>
           <span class="hint">Namespace: payments</span>
           <details>
             <summary>View request</summary>
             <p>Requests access to the payment-api-key secret.</p>
-            <p class="hint">An independent security approver must review this request.</p>
+            <p class="hint" id="request-note">An independent security approver must review this request.</p>
+            <div class="actions">
+              <button class="button button-primary" id="approve" type="button">Approve</button>
+              <button class="button button-danger" id="reject" type="button">Reject</button>
+            </div>
+            <p class="hint" id="decision-message" role="status"></p>
           </details>
         </article>
 
         <article class="card">
-          <span class="tag">Blocked</span>
+          <span class="tag blocked">Blocked</span>
           <h2 class="title">payments-worker v2.1</h2>
           <span>Cluster: production</span><br>
           <span class="hint">Namespace: payments</span>
@@ -53,7 +58,7 @@
         </article>
 
         <article class="card">
-          <span class="tag">Approved</span>
+          <span class="tag approved">Approved</span>
           <h2 class="title">frontend v1.8</h2>
           <span>Cluster: staging</span><br>
           <span class="hint">Namespace: web</span>
@@ -72,13 +77,16 @@
         <h2 id="help-title">Approval rules</h2>
         <p>Routine changes can pass automatically. New access to sensitive resources needs independent approval.</p>
         <p class="hint">You cannot approve your own request.</p>
+        <p class="hint">Demo role: independent security approver.</p>
+        <button class="button button-secondary" id="reset-demo" type="button">Reset demo</button>
       </div>
     </aside>
   </div>
 
   <footer class="site-footer">
-    <p>M40707 · Kubernetes approvals draft. Sample data only.</p>
+    <p>M40707 · Kubernetes approvals draft. Sample data only. Decisions are simulated and reset when you reload.</p>
   </footer>
 
+  <script src="app-kubernetes.js"></script>
 </body>
 </html>

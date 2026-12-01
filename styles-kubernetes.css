@@ -78,6 +78,8 @@ p { margin: 0 0 var(--space); }
 
 .tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
 .tag.cancelled { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.tag.approved { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.tag.blocked { color: var(--danger); border-color: var(--danger); }
 
 .button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--tap);
   padding: 12px 16px; border: 0; border-radius: 10px; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
@@ -85,6 +87,7 @@ p { margin: 0 0 var(--space); }
 .button-primary:hover { background: var(--brand-dark); color: #fff; }
 .button-danger { background: var(--danger); color: #fff; }
 .button-secondary { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+.button:disabled { opacity: .6; cursor: default; }
 .actions { display: grid; gap: 12px; margin-top: 20px; }
 
 fieldset { border: 0; padding: 0; margin: 0 0 var(--space); }
