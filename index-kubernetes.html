@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment requests · Kubernetes Approvals</title>
+  <link rel="stylesheet" href="styles-kubernetes.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <div class="inner">
+      <span class="logo" aria-hidden="true">K</span>
+      <a class="site-name" href="index-kubernetes.html">Kubernetes Approvals</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index-kubernetes.html" aria-current="page">Deployment requests</a>
+        <a href="#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="main" id="content" tabindex="-1">
+      <!-- FIND: the user finds the thing they want to act on -->
+      <h1>Deployment requests</h1>
+      <p class="hint">Check deployment requests and access to sensitive resources.</p>
+
+      <div class="list" id="items">
+        <article class="card">
+          <span class="tag">Pending approval</span>
+          <h2 class="title">checkout-api v1.4</h2>
+          <span>Cluster: production</span><br>
+          <span class="hint">Namespace: payments</span>
+          <details>
+            <summary>View request</summary>
+            <p>Requests access to the payment-api-key secret.</p>
+            <p class="hint">An independent security approver must review this request.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="tag">Blocked</span>
+          <h2 class="title">payments-worker v2.1</h2>
+          <span>Cluster: production</span><br>
+          <span class="hint">Namespace: payments</span>
+          <details>
+            <summary>View request</summary>
+            <p>Requests access to the payment-database secret.</p>
+            <p class="hint">Access was rejected. Update the request before submitting again.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="tag">Approved</span>
+          <h2 class="title">frontend v1.8</h2>
+          <span>Cluster: staging</span><br>
+          <span class="hint">Namespace: web</span>
+          <details>
+            <summary>View request</summary>
+            <p>Routine image update. No new access to sensitive resources.</p>
+            <p class="hint">Passed the policy check. No independent approval needed.</p>
+          </details>
+        </article>
+      </div>
+    </main>
+
+    <!-- ASIDE: below the content on phones, a side column on wide screens -->
+    <aside class="aside" id="help" aria-labelledby="help-title">
+      <div class="card">
+        <h2 id="help-title">Approval rules</h2>
+        <p>Routine changes can pass automatically. New access to sensitive resources needs independent approval.</p>
+        <p class="hint">You cannot approve your own request.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>M40707 · Kubernetes approvals draft. Sample data only.</p>
+  </footer>
+
+</body>
+</html>
